@@ -36,6 +36,13 @@ public class TestSettings
             settings.Headless = isHeadless;
         }
 
+        // Hỗ trợ override INCLUDE_FAIL_DEMO qua biến môi trường
+        var envIncludeFailDemo = Environment.GetEnvironmentVariable("INCLUDE_FAIL_DEMO");
+        if (bool.TryParse(envIncludeFailDemo, out var includeFailDemo))
+        {
+            settings.IncludeFailDemo = includeFailDemo;
+        }
+
         return settings;
     }
 }

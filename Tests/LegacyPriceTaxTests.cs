@@ -21,8 +21,6 @@ public class PriceTaxCase
 
 public class LegacyPriceTaxTests : BaseTest
 {
-    private const decimal ValidTaxRate = 0.08m;
-
     public static IEnumerable<TestCaseData> GetPriceTaxCases()
     {
         var jsonPath = Path.Combine(
@@ -43,14 +41,11 @@ public class LegacyPriceTaxTests : BaseTest
     [TestCaseSource(nameof(GetPriceTaxCases))]
     public void VerifyPriceAndTaxCalculation(PriceTaxCase testCase)
     {
-        var stepDelay = Settings.Headless ? 0 : Settings.DemoStepDelayMs;
-        var typeDelay = Settings.Headless ? 0 : Settings.DemoTypeCharDelayMs;
-
-        var loginPage = new LoginPage(Driver, Settings.TimeoutSeconds, stepDelay, typeDelay);
-        var inventoryPage = new InventoryPage(Driver, Settings.TimeoutSeconds, stepDelay, typeDelay);
-        var cartPage = new CartPage(Driver, Settings.TimeoutSeconds, stepDelay, typeDelay);
-        var checkoutInfoPage = new CheckoutInfoPage(Driver, Settings.TimeoutSeconds, stepDelay, typeDelay);
-        var checkoutOverviewPage = new CheckoutOverviewPage(Driver, Settings.TimeoutSeconds, stepDelay, typeDelay);
+        var loginPage = new LoginPage(Driver, Settings.TimeoutSeconds, Settings.DemoStepDelayMs, Settings.DemoTypeCharDelayMs);
+        var inventoryPage = new InventoryPage(Driver, Settings.TimeoutSeconds, Settings.DemoStepDelayMs, Settings.DemoTypeCharDelayMs);
+        var cartPage = new CartPage(Driver, Settings.TimeoutSeconds, Settings.DemoStepDelayMs, Settings.DemoTypeCharDelayMs);
+        var checkoutInfoPage = new CheckoutInfoPage(Driver, Settings.TimeoutSeconds, Settings.DemoStepDelayMs, Settings.DemoTypeCharDelayMs);
+        var checkoutOverviewPage = new CheckoutOverviewPage(Driver, Settings.TimeoutSeconds, Settings.DemoStepDelayMs, Settings.DemoTypeCharDelayMs);
 
         loginPage.Open(Settings.BaseUrl);
         loginPage.Login(Settings.StandardUser, Settings.StandardPassword);
