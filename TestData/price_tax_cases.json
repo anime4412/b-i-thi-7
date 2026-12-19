@@ -1,0 +1,180 @@
+[
+  {
+    "CaseName": "Positive_01_Single_Cheapest_Onesie",
+    "CaseType": "Positive",
+    "TargetCheck": "All",
+    "Items": [
+      "sauce-labs-onesie"
+    ],
+    "TaxRate": 0.08,
+    "ItemTotalOffset": 0.0,
+    "TotalOffset": 0.0,
+    "ExcludeTaxInExpectedTotal": false,
+    "Description": "1 sản phẩm rẻ nhất - kiểm tra đúng Item total, Tax 8%, Total"
+  },
+  {
+    "CaseName": "Positive_02_Single_MostExpensive_FleeceJacket",
+    "CaseType": "Positive",
+    "TargetCheck": "All",
+    "Items": [
+      "sauce-labs-fleece-jacket"
+    ],
+    "TaxRate": 0.08,
+    "ItemTotalOffset": 0.0,
+    "TotalOffset": 0.0,
+    "ExcludeTaxInExpectedTotal": false,
+    "Description": "1 sản phẩm đắt nhất - kiểm tra đúng Item total, Tax 8%, Total"
+  },
+  {
+    "CaseName": "Positive_03_Two_Items_Mixed",
+    "CaseType": "Positive",
+    "TargetCheck": "All",
+    "Items": [
+      "sauce-labs-backpack",
+      "sauce-labs-bike-light"
+    ],
+    "TaxRate": 0.08,
+    "ItemTotalOffset": 0.0,
+    "TotalOffset": 0.0,
+    "ExcludeTaxInExpectedTotal": false,
+    "Description": "2 sản phẩm - kiểm tra đúng Item total, Tax 8%, Total"
+  },
+  {
+    "CaseName": "Positive_04_Three_Items",
+    "CaseType": "Positive",
+    "TargetCheck": "All",
+    "Items": [
+      "sauce-labs-backpack",
+      "sauce-labs-bike-light",
+      "sauce-labs-bolt-t-shirt"
+    ],
+    "TaxRate": 0.08,
+    "ItemTotalOffset": 0.0,
+    "TotalOffset": 0.0,
+    "ExcludeTaxInExpectedTotal": false,
+    "Description": "3 sản phẩm - kiểm tra đúng Item total, Tax 8%, Total"
+  },
+  {
+    "CaseName": "Positive_05_Four_Items",
+    "CaseType": "Positive",
+    "TargetCheck": "All",
+    "Items": [
+      "sauce-labs-backpack",
+      "sauce-labs-bike-light",
+      "sauce-labs-bolt-t-shirt",
+      "sauce-labs-onesie"
+    ],
+    "TaxRate": 0.08,
+    "ItemTotalOffset": 0.0,
+    "TotalOffset": 0.0,
+    "ExcludeTaxInExpectedTotal": false,
+    "Description": "4 sản phẩm - kiểm tra đúng Item total, Tax 8%, Total"
+  },
+  {
+    "CaseName": "Positive_06_All_Six_Items",
+    "CaseType": "Positive",
+    "TargetCheck": "All",
+    "Items": [
+      "sauce-labs-backpack",
+      "sauce-labs-bike-light",
+      "sauce-labs-bolt-t-shirt",
+      "sauce-labs-fleece-jacket",
+      "sauce-labs-onesie",
+      "test.allthethings()-t-shirt-(red)"
+    ],
+    "TaxRate": 0.08,
+    "ItemTotalOffset": 0.0,
+    "TotalOffset": 0.0,
+    "ExcludeTaxInExpectedTotal": false,
+    "Description": "Toàn bộ 6 sản phẩm - kiểm tra đúng Item total, Tax 8%, Total"
+  },
+  {
+    "CaseName": "Negative_01_ItemTotal_UnderCalculated_Onesie",
+    "CaseType": "Negative",
+    "TargetCheck": "ItemTotal",
+    "Items": [
+      "sauce-labs-onesie"
+    ],
+    "TaxRate": 0.08,
+    "ItemTotalOffset": -1.0,
+    "TotalOffset": 0.0,
+    "ExcludeTaxInExpectedTotal": false,
+    "Description": "Item total sai (thiếu $1.00) - đảm bảo hệ thống không khớp giá trị sai"
+  },
+  {
+    "CaseName": "Negative_02_ItemTotal_OverCalculated_FleeceJacket",
+    "CaseType": "Negative",
+    "TargetCheck": "ItemTotal",
+    "Items": [
+      "sauce-labs-fleece-jacket"
+    ],
+    "TaxRate": 0.08,
+    "ItemTotalOffset": 5.0,
+    "TotalOffset": 0.0,
+    "ExcludeTaxInExpectedTotal": false,
+    "Description": "Item total sai (dư $5.00) - đảm bảo hệ thống không khớp giá trị sai"
+  },
+  {
+    "CaseName": "Negative_03_Tax_WrongRate_10Percent_TwoItems",
+    "CaseType": "Negative",
+    "TargetCheck": "Tax",
+    "Items": [
+      "sauce-labs-backpack",
+      "sauce-labs-bike-light"
+    ],
+    "TaxRate": 0.10,
+    "ItemTotalOffset": 0.0,
+    "TotalOffset": 0.0,
+    "ExcludeTaxInExpectedTotal": false,
+    "Description": "Tax sai (tính 10% thay vì 8%) - đảm bảo hệ thống không khớp thuế sai"
+  },
+  {
+    "CaseName": "Negative_04_Tax_WrongRate_5Percent_ThreeItems",
+    "CaseType": "Negative",
+    "TargetCheck": "Tax",
+    "Items": [
+      "sauce-labs-backpack",
+      "sauce-labs-bike-light",
+      "sauce-labs-bolt-t-shirt"
+    ],
+    "TaxRate": 0.05,
+    "ItemTotalOffset": 0.0,
+    "TotalOffset": 0.0,
+    "ExcludeTaxInExpectedTotal": false,
+    "Description": "Tax sai (tính 5% thay vì 8%) - đảm bảo hệ thống không khớp thuế sai"
+  },
+  {
+    "CaseName": "Negative_05_Total_MissingTax_FourItems",
+    "CaseType": "Negative",
+    "TargetCheck": "Total",
+    "Items": [
+      "sauce-labs-backpack",
+      "sauce-labs-bike-light",
+      "sauce-labs-bolt-t-shirt",
+      "sauce-labs-onesie"
+    ],
+    "TaxRate": 0.08,
+    "ItemTotalOffset": 0.0,
+    "TotalOffset": 0.0,
+    "ExcludeTaxInExpectedTotal": true,
+    "Description": "Total sai (chưa cộng thuế) - đảm bảo Total thực tế không bằng Item total"
+  },
+  {
+    "CaseName": "Negative_06_Total_WrongOffset_AllSixItems",
+    "CaseType": "Negative",
+    "TargetCheck": "Total",
+    "Items": [
+      "sauce-labs-backpack",
+      "sauce-labs-bike-light",
+      "sauce-labs-bolt-t-shirt",
+      "sauce-labs-fleece-jacket",
+      "sauce-labs-onesie",
+      "test.allthethings()-t-shirt-(red)"
+    ],
+    "TaxRate": 0.08,
+    "ItemTotalOffset": 0.0,
+    "TotalOffset": 10.0,
+    "ExcludeTaxInExpectedTotal": false,
+    "Description": "Total sai (cộng dư $10.00) - đảm bảo hệ thống không khớp tổng sai"
+  }
+]
